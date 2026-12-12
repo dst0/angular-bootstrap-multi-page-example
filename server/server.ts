@@ -8,6 +8,18 @@ export interface MockServerOptions {
   delayMs?: number;
   /** Origin allowed by CORS. */
   allowedOrigin?: string;
+  /** TLS key and certificate (PEM). Defaults to a throwaway self-signed pair generated in memory. */
+  tls?: { key: string; cert: string };
+}
+
+/** Generates a throwaway self-signed certificate for `localhost`. */
+export async function generateCertificate(): Promise<{ key: string; cert: string }> {
+  const pems = await generate([{ name: 'commonName', value: 'localhost' }], {
+    days: 30,
+    keySize: 2048,
+    algorithm: 'sha256',
+  });
+  return { key: pems.private, cert: pems.cert };
 }
 
 /**
@@ -16,13 +28,9 @@ export interface MockServerOptions {
  */
 export async function createMockServer(options: MockServerOptions = {}): Promise<https.Server> {
   const { delayMs = 2000, allowedOrigin = 'http://localhost:4200' } = options;
-  const pems = await generate([{ name: 'commonName', value: 'localhost' }], {
-    days: 30,
-    keySize: 2048,
-    algorithm: 'sha256',
-  });
+  const tls = options.tls ?? (await generateCertificate());
 
-  return https.createServer({ key: pems.private, cert: pems.cert }, (_req, res) => {
+  return https.createServer({ key: tls.key, cert: tls.cert }, (_req, res) => {
     res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
     res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
