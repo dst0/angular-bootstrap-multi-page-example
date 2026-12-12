@@ -3,6 +3,7 @@ import type { PriceStatistics, TravelOption, TravelOptionsError } from './models
 import { TravelOptionsService } from './travel-options.service';
 
 @Component({
+  standalone: false,
   selector: 'app-travel-options',
   templateUrl: './travel-options.component.html',
   styleUrls: ['./travel-options.component.css'],

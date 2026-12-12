@@ -1,10 +1,14 @@
 # TestTaskApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.4.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 22.
 
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+## Mock API server
+
+`npm run mock-server` starts the HTTPS mock API on `https://localhost:3001/` (Node 22.22.3+ / 24 / 26, which run TypeScript natively). A throwaway self-signed certificate is generated in memory at every start, so no key or certificate is stored in the repository. Open `https://localhost:3001/` once in the browser and accept the certificate so the Angular app can call it. `npm run test:server` runs the server smoke test.
 
 ## Code scaffolding
 
@@ -16,7 +20,7 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` to execute the unit tests via [Vitest](https://vitest.dev) (`npm run test:all` also runs the server smoke test).
 
 ## Running end-to-end tests
 
